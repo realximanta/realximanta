@@ -5,6 +5,6 @@
 <g font-family="Georgia,serif">
 <text x="30" y="151" fill="#eff5f4" font-size="40" letter-spacing="2">daymark</text>
 <text x="30" y="218" fill="#8da4a0" font-size="25" letter-spacing="1.8">Private digital journal</text>
-<text x="30" y="280" fill="#b5a7ff" font-size="24" letter-spacing="1.4">Explore repository ↗</text>
+<text x="30" y="280" fill="#b5a7ff" font-size="24" letter-spacing="1.4">Explore repository</text><path d="M280 277l13 -13m-13 0h13v13" fill="none" stroke="#b5a7ff" stroke-width="2.1666666666666665" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>

@@ -1,3 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="104" height="32" viewBox="0 0 104 32" role="img" aria-labelledby="title"><title id="title">Portfolio</title>
-<rect width="104" height="32" rx="8" fill="#162224"/><text x="10" y="21" fill="#d2e7e3" font-size="14" font-family="Georgia,serif" letter-spacing=".7">Portfolio ↗</text>
+<rect width="104" height="32" rx="8" fill="#162224"/><text x="10" y="21" fill="#d2e7e3" font-size="14" font-family="Georgia,serif" letter-spacing=".7">Portfolio</text><path d="M87 18l6 -6m-6 0h6v6" fill="none" stroke="#d2e7e3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

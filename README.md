@@ -70,35 +70,39 @@ Technologies across my projects and experiments.
 
 ## `04` / Build signal
 
-<picture><source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg"><img src="assets/activity-dark.svg" width="100%" alt="GitHub contribution activity; pending first successful synchronization if no data is shown"></picture>
+Development activity, updated automatically.
+
+<a href="https://github.com/realximanta?tab=overview"><img src="assets/activity-dark.svg" width="100%" alt="Public GitHub contributions, last 26 weeks"></a>
 
 ### Latest releases
 
 <!-- RELEASES:START -->
 
-- **daymark** · [v4.2.0](<https://github.com/realximanta/daymark/releases/tag/v4.2.0>) · 2026-11-26
-- **daymark** · [v3.2.2](<https://github.com/realximanta/daymark/releases/tag/v3.2.2>) · 2026-11-17
-- **daymark** · [v3.2.1](<https://github.com/realximanta/daymark/releases/tag/v3.2.1>) · 2026-11-17
-- **daymark** · [v3.2.0](<https://github.com/realximanta/daymark/releases/tag/v3.2.0>) · 2026-11-17
-- **daymark** · [v3.0.1](<https://github.com/realximanta/daymark/releases/tag/v3.0.1>) · 2026-11-17
-- **daymark** · [v3.0.0](<https://github.com/realximanta/daymark/releases/tag/v3.0.0>) · 2026-11-17
+<p>
+<img src="assets/v4-feed-head.svg" width="100%" alt="Automated release feed"><br>
+<a href="https://github.com/realximanta/daymark/releases/tag/v4.2.0"><img src="assets/v4-feed-row-1.svg" width="100%" alt="daymark, v4.2.0, published 2026-11-26"></a><br>
+<a href="https://github.com/realximanta/jdsg-college/releases/tag/v2.0.3"><img src="assets/v4-feed-row-2.svg" width="100%" alt="jdsg-college, v2.0.3, published 2026-11-11"></a><br>
+<a href="https://github.com/realximanta/fampay-autopay/releases/tag/v1.0.3"><img src="assets/v4-feed-row-3.svg" width="100%" alt="FamPay Autopay, v1.0.3, published 2026-11-03"></a><br>
+<a href="https://github.com/realximanta/Pluck/releases/tag/v3.0.2"><img src="assets/v4-feed-row-4.svg" width="100%" alt="Pluck, v3.0.2, published 2026-10-29"></a><br>
+<a href="https://github.com/realximanta/PDF-helper/releases/tag/v1.1.1"><img src="assets/v4-feed-row-5.svg" width="100%" alt="PDF Helper, v1.1.1, published 2026-10-24"></a><br>
+<a href="https://github.com/realximanta/daybell/releases/tag/v2.0.0"><img src="assets/v4-feed-row-6.svg" width="100%" alt="daybell, v2.0.0, published 2026-10-21"></a><br>
+<a href="https://github.com/realximanta/realximanta/actions"><img src="assets/v4-feed-tail.svg" width="100%" alt="View workflow"></a>
+</p>
 
 <!-- RELEASES:END -->
 
-[GitHub activity ↗](https://github.com/realximanta?tab=overview) · [Workflow ↗](https://github.com/realximanta/realximanta/actions)
+[View GitHub activity ↗](https://github.com/realximanta?tab=overview)
 
 ## `05` / Beyond this profile
 
-- [ximanta.xyz ↗](https://www.ximanta.xyz) — My personal portfolio and project ecosystem.
-- [tukuexe ↗](https://github.com/tukuexe) — Secondary development profile.
-- [realtuku ↗](https://github.com/realtuku) — Earlier projects and experiments.
-- [Get in touch ↗](mailto:realximanta@gmail.com) — Open to learning, collaboration and interesting ideas.
+<a href="https://www.ximanta.xyz"><img src="assets/v4-beyond-1.svg" width="100%" alt="ximanta.xyz: My personal portfolio and project ecosystem."></a>
 
----
+<a href="https://github.com/tukuexe"><img src="assets/v4-beyond-2.svg" width="100%" alt="tukuexe: Secondary development profile."></a>
+
+<a href="https://github.com/realtuku"><img src="assets/v4-beyond-3.svg" width="100%" alt="realtuku: Earlier projects and experiments."></a>
+
+<a href="mailto:realximanta@gmail.com"><img src="assets/v4-beyond-4.svg" width="100%" alt="Get in touch: Open to learning, collaboration and interesting ideas."></a>
+
 <div align="center">
-
-**BUILD · BREAK · LEARN · REPEAT**
-
-<sub><a href="https://www.ximanta.xyz">ximanta.xyz</a> · Made of curiosity and commits.</sub>
-
+  <a href="https://www.ximanta.xyz"><img src="assets/v4-footer.svg" width="100%" alt="XIMANTA. Build · Break · Learn · Repeat. Made of curiosity and commits. Visit ximanta.xyz."></a>
 </div>

@@ -1,0 +1,117 @@
+from pathlib import Path
+from html import escape
+from html.parser import HTMLParser
+from datetime import datetime, timezone, timedelta
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+import json, os, re, sys
+ROOT=Path(__file__).resolve().parents[1]
+ASSETS=ROOT/'assets'
+OWNER='realximanta'
+PROJECTS=[('fampay-autopay','FamPay Autopay','Payment automation toolkit','Web / JavaScript','#84aafa','wallet'),('daymark','daymark','Private digital journal','Android / Kotlin','#a99bff','book'),('PDF-helper','PDF Helper','Offline document toolkit','Android / Kotlin','#f1a18a','file'),('cf-telegram-bot','cf-telegram-bot','Cloudflare DNS via Telegram','Python / Cloudflare API','#f5a65b','cloud')]
+RELEASE_REPOS=[p[0] for p in PROJECTS]+['Pluck','daybell','bannerforge','jdsg-college','ximanta-gitfetcher','Hostly','portcullis-bot','MorningByte','deepseek-backup','jdsg-hs-website','daymark-app']
+THEMES={'dark':('#0b1218','#111d23','#eaf7f3','#a0b7b3','#29413e','#55e2bb'), 'light':('#f2faf7','#ffffff','#152d28','#48675e','#c5ded5','#087d65')}
+ICONS={'download':'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4','book':'M12 5v15M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1z','file':'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8m-8 4h6','bell':'M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zM10 20h4','wallet':'M3 6h18v14H3zM3 9h18m-6 5h6','terminal':'M3 4h18v16H3zM7 9l4 3-4 3m6 0h4','cloud':'M6 17h13a4 4 0 0 0 0-8 6 6 0 0 0-11-2 5 5 0 0 0-2 10z'}
+def svg(w,h,body): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}</svg>\n'
+def txt(x,y,s,size,fill,weight=400,extra=''): return f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{escape(str(s))}</text>'
+def save(name,content): (ASSETS/name).write_text(content,encoding='utf-8')
+def frame(w,h,bg,border): return f'<rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
+def brand():
+ for mode,(bg,card,fg,muted,border,accent) in THEMES.items():
+  hero=f'<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{("#153c35" if mode=="dark" else "#d5f3e9")}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{accent}" opacity=".08"/></pattern></defs>'
+  hero+=frame(600,220,'url(#bg)',border)+'<rect x="1" y="1" width="598" height="218" rx="14" fill="url(#grid)"/>'
+  hero+=f'<circle cx="503" cy="111" r="79" fill="none" stroke="{accent}" opacity=".16"/><circle cx="503" cy="111" r="91" fill="none" stroke="{accent}" opacity=".09" stroke-dasharray="3 8"/>'
+  hero+=f'<g transform="translate(443 35) scale(1.05)" fill="none" stroke="{accent}" stroke-linejoin="round"><path d="M55 132C4 112 5 79 29 53 44 35 46 20 40 3 69 19 76 42 68 65 88 55 96 36 94 20 129 59 132 107 55 132Z" stroke-width="2.6"/><path d="M56 123C30 111 33 90 49 76 59 65 62 54 59 45 81 67 74 82 70 88 88 82 94 71 95 65 110 91 93 113 56 123Z" fill="{accent}" fill-opacity=".14" stroke-width="1.3"/></g>'
+  for x,y,v in [(420,23,'01'),(555,25,'10'),(563,171,'01'),(425,196,'10')]: hero+=txt(x,y,v,12,accent,400,'opacity=".38"')
+  hero+=txt(26,38,'INDEPENDENT DEVELOPER  /  01',13,accent,700,'letter-spacing="1.5"')
+  hero+=txt(24,103,'XIMANTA',57,fg,800,'letter-spacing="-1.8"')+f'<rect x="290" y="94" width="28" height="7" rx="1" fill="{accent}"/>'
+  hero+=txt(27,136,'Building software that matters.',22,muted)+txt(27,185,'ASSAM, INDIA  /  OPEN SOURCE',14,accent,700,'letter-spacing="1"')
+  save(f'hero-{mode}.svg',svg(600,220,hero))
+  for slug,name,desc,stack,col,ic in PROJECTS:
+   c=col if mode=='dark' else {'download':'#087d65','book':'#6651bb','file':'#a54c36','wallet':'#365eb2','cloud':'#a95714'}[ic]
+   body=frame(600,108,card,border)+f'<rect x="13" y="15" width="5" height="78" rx="2.5" fill="{c}"/><rect x="30" y="24" width="58" height="58" rx="13" fill="{c}" fill-opacity=".12"/><g transform="translate(40 34) scale(1.6)" stroke="{c}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="{ICONS[ic]}"/></g>'
+   body+=txt(105,38,name,25,fg,700)+txt(105,62,desc,19,muted)+txt(105,86,stack,14,c,600)+txt(566,40,'↗',27,c,700)
+   save(f'{slug.lower()}-{mode}.svg',svg(600,108,body))
+def activity(weeks=None):
+ for mode,(bg,card,fg,muted,border,accent) in THEMES.items():
+  body=frame(600,180,card,border)+txt(22,32,'BUILD SIGNAL',15,accent,700,'letter-spacing="1.5"')
+  if weeks is None:
+   body+=txt(22,76,'Activity not synced yet',25,fg,700)+txt(22,108,'Run the profile workflow to load real data.',19,muted)
+  else:
+   total=sum(d['contributionCount'] for w in weeks for d in w['contributionDays'])
+   body+=txt(22,65,f'{total:,} contributions',25,fg,700)+txt(578,62,'PUBLIC · LAST 26 WEEKS',13,muted,600,'text-anchor="end"')
+   palette= ['#1b3031','#155445','#16856b','#25b58b','#65e8bb'] if mode=='dark' else ['#e1eee8','#b4e5d1','#73c9a7','#238e71','#086b53']
+   maxcount=max([d['contributionCount'] for w in weeks for d in w['contributionDays']]+[1])
+   for i,w in enumerate(weeks[-27:]):
+    for d in w['contributionDays']:
+     n=d['contributionCount']; level=0 if n==0 else min(4,1+int(3*n/maxcount)); x=23+i*20.5; y=78+d['weekday']*12.5
+     body+=f'<rect x="{x}" y="{y}" width="17" height="10" rx="2" fill="{palette[level]}"><title>{escape(d["date"])}: {n} contributions</title></rect>'
+  save(f'activity-{mode}.svg',svg(600,180,body))
+def api(url, token, data=None):
+ headers={'Accept':'application/vnd.github+json','User-Agent':'ximanta-profile-builder'}
+ if token: headers['Authorization']='Bearer '+token
+ if data: headers['Content-Type']='application/json'
+ with urlopen(Request(url,headers=headers,data=json.dumps(data).encode() if data else None),timeout=20) as r: return json.load(r)
+class CalendarParser(HTMLParser):
+ def __init__(self):
+  super().__init__()
+  self.dates={}; self.counts={}; self.tip=None
+ def handle_starttag(self, tag, attrs):
+  a=dict(attrs)
+  if tag=='td' and a.get('data-date') and a.get('id'):
+   self.dates[a['id']]=a['data-date']
+  if tag=='tool-tip':
+   self.tip=a.get('for')
+ def handle_data(self, data):
+  if self.tip:
+   m=re.match(r'(No|[0-9,]+) contributions? on ',data.strip())
+   if m: self.counts[self.tip]=0 if m[1]=='No' else int(m[1].replace(',',''))
+ def handle_endtag(self, tag):
+  if tag=='tool-tip': self.tip=None
+def public_weeks():
+ req=Request(f'https://github.com/users/{OWNER}/contributions',headers={'User-Agent':'ximanta-profile-builder','Accept':'text/html'})
+ with urlopen(req,timeout=25) as res:
+  parser=CalendarParser()
+  parser.feed(res.read(2_000_000).decode())
+ groups={}
+ latest=datetime.now(timezone.utc).date()
+ first=latest-timedelta(days=(latest.weekday()+1)%7+25*7)
+ seen=set()
+ for key,day in sorted(parser.dates.items(),key=lambda pair:pair[1]):
+  d=datetime.fromisoformat(day).date()
+  if d<first or d>latest: continue
+  if key not in parser.counts or day in seen: raise ValueError('Unexpected public contribution calendar')
+  seen.add(day)
+  offset=(d-first).days
+  groups.setdefault(offset//7,[]).append({'date':day,'weekday':offset%7,'contributionCount':parser.counts[key]})
+ if len(seen)<175 or len(groups) not in (25,26): raise ValueError('Missing public calendar data')
+ return [{'contributionDays':g} for g in groups.values()]
+def update():
+ failed=False
+ try:
+  activity(public_weeks())
+ except Exception as e: print('Contribution sync failed; preserving previous asset:',type(e).__name__,file=sys.stderr); failed=True
+ try:
+  items=[]
+  for slug in RELEASE_REPOS:
+   repo=f'{OWNER}/{slug}'
+   # Unauthenticated public REST request avoids repository-scoped token restrictions.
+   try:
+    releases=api(f'https://api.github.com/repos/{repo}/releases?per_page=10','')
+   except HTTPError as e:
+    if e.code == 404: continue
+    raise
+   for r in releases:
+    if not r.get('draft') and not r.get('prerelease') and r.get('published_at') and r['html_url'].lower().startswith(f'https://github.com/{repo}/releases/'.lower()):
+     items.append((r['published_at'],slug,r['tag_name'],r['html_url']))
+  def md(s): return escape(str(s)).replace('\\','\\\\').replace('[','\\[').replace(']','\\]').replace('\n',' ').replace('\r',' ')
+  lines=[f'- **{md(slug)}** · [{md(tag)}](<{url}>) · {date[:10]}' for date,slug,tag,url in sorted(items,reverse=True)[:6]] or ['*No stable releases found for the selected projects.*']
+  path=ROOT/'README.md'; content=path.read_text(); a='<!-- RELEASES:START -->'; b='<!-- RELEASES:END -->'; before,sep,rest=content.partition(a); _,sep2,after=rest.partition(b)
+  if not sep or not sep2: raise ValueError('Missing release markers')
+  path.write_text(before+a+'\n\n'+'\n'.join(lines)+'\n\n'+b+after)
+ except Exception as e: print('Release sync failed; preserving previous list:',type(e).__name__,file=sys.stderr); failed=True
+ return failed
+if __name__=='__main__':
+ ASSETS.mkdir(exist_ok=True); brand()
+ if not (ASSETS/'activity-dark.svg').exists() or not (ASSETS/'activity-light.svg').exists(): activity()
+ if '--sync' in sys.argv: sys.exit(1 if update() else 0)

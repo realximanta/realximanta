@@ -1,40 +1,35 @@
-name: Update profile README
-
+name: Refresh profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 3 * * *'
-
+    - cron: '17 2 * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/build_profile.py', '.github/workflows/update-profile.yml']
 permissions:
   contents: write
-
 concurrency:
   group: update-profile-readme
   cancel-in-progress: false
-
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 8
     steps:
-      - name: Check out the current profile branch
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-      - name: Refresh contribution art and release links
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Generate profile assets and sync public data
+        id: sync
+        continue-on-error: true
+        run: python3 scripts/build_profile.py --sync
+      - name: Commit successful updates
         run: |
-          python3 scripts/generate_assets.py
-          python3 scripts/update_releases.py
-      - name: Publish generated updates if changed
-        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add README.md assets/
-          if git diff --cached --quiet; then
-            echo "Profile already up to date."
-            exit 0
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: refresh profile data'
+            git push
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh profile activity and releases"
-          git push
+      - name: Report partial sync failure
+        if: steps.sync.outcome == 'failure'
+        run: exit 1

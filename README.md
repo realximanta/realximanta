@@ -12,15 +12,15 @@
 
 </div>
 
-## `01` / Behind the builds
+## `01` / **Behind the builds**
 
-I'm Ximanta, a self-taught developer from Kaziranga, Assam. I turn everyday problems into software: privacy-first Android apps, Telegram bots, web tools and APIs. I learn by building, debugging and experimenting.
+I'm **Ximanta**, a self-taught developer from Kaziranga, Assam. I turn everyday problems into *software*: privacy-first **Android** apps, **Telegram** bots, web tools and **APIs**. I learn by building, debugging and experimenting.
 
 <img src="assets/v4-terminal-dark.svg" width="100%" alt="Terminal. $ whoami Independent developer &amp; digital builder $ cat interests.txt Android · AI · APIs · Automation Web development · Open source $ cat approach.txt Learn by building. Improve by debugging.">
 
 **অসমীয়া · Hindi · English** · Independent builder · Open-source enthusiast
 
-## `02` / Selected work
+## `02` / **Selected work**
 
 Four projects to start with. [Explore all repositories ↗](https://github.com/realximanta?tab=repositories)
 
@@ -40,7 +40,7 @@ On-device PDF editing: merge, split, reorder, rotate, convert, watermark and pro
 
 Create Cloudflare DNS CNAME records directly from Telegram, without opening the Cloudflare dashboard. `Python · Cloudflare API · Telegram Bot API`
 
-## `03` / My toolkit
+## `03` / **My toolkit**
 
 Technologies across my projects and experiments.
 
@@ -68,7 +68,7 @@ Technologies across my projects and experiments.
 
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/toolkit/infra-light.svg"><img src="assets/toolkit/infra-dark.svg" alt="Infrastructure — Git, Linux, Termux, Docker, Cloudflare, Render, VPS" width="100%"></picture>
 
-## `04` / Build signal
+## `04` / **Build signal**
 
 Development activity, updated automatically.
 
@@ -93,7 +93,7 @@ Development activity, updated automatically.
 
 [View GitHub activity ↗](https://github.com/realximanta?tab=overview)
 
-## `05` / Beyond this profile
+## `05` / **Beyond this profile**
 
 <a href="https://www.ximanta.xyz"><img src="assets/v4-beyond-1.svg" width="100%" alt="ximanta.xyz: My personal portfolio and project ecosystem."></a>
 

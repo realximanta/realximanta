@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from datetime import datetime, timezone, timedelta
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
-import json, os, re, sys
+import hashlib, json, os, re, sys
 ROOT=Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'
 OWNER='realximanta'
@@ -60,7 +60,8 @@ def release_markup(items):
  lines=['<p>','<img src="assets/v4-feed-head.svg" width="100%" alt="Automated release feed"><br>']
  for i,(date,slug,tag,url) in enumerate(items,1):
   name=labels.get(slug,slug); label=f'{name}, {tag}, published {date[:10]}'
-  file=f'v4-feed-row-{i}.svg'
+  key=hashlib.sha256(f'{label}\n{url}'.encode()).hexdigest()[:16]
+  file=f'v4-release-{key}.svg'
   bg,fg,muted,edge,accent='#111d23','#eaf7f3','#a0b7b3','#29413e','#68d8ba'
   display=tag if len(tag)<=19 else tag[:18]+'…'
   body=f'<path d="M1 0H619V70H1Z" fill="{bg}"/><path d="M1 0V70M619 0V70M24 69H596" fill="none" stroke="{edge}"/>'
@@ -134,6 +135,8 @@ def update():
   path=ROOT/'README.md'; content=path.read_text(); a='<!-- RELEASES:START -->'; b='<!-- RELEASES:END -->'; before,sep,rest=content.partition(a); _,sep2,after=rest.partition(b)
   if not sep or not sep2: raise ValueError('Missing release markers')
   path.write_text(before+a+'\n\n'+rendered+'\n\n'+b+after)
+  for stale in ASSETS.glob('v4-release-*.svg'):
+   if re.fullmatch(r'v4-release-[0-9a-f]{16}\.svg',stale.name) and stale.name not in rendered: stale.unlink()
  except Exception as e: print('Release sync failed; preserving previous list:',type(e).__name__,file=sys.stderr); failed=True
  return failed
 if __name__=='__main__':

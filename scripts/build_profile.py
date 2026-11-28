@@ -34,19 +34,43 @@ def brand():
    save(f'{slug.lower()}-{mode}.svg',svg(600,108,body))
 def activity(weeks=None):
  for mode,(bg,card,fg,muted,border,accent) in THEMES.items():
-  body=frame(600,180,card,border)+txt(22,32,'BUILD SIGNAL',15,accent,700,'letter-spacing="1.5"')
-  if weeks is None:
-   body+=txt(22,76,'Activity not synced yet',25,fg,700)+txt(22,108,'Run the profile workflow to load real data.',19,muted)
-  else:
-   total=sum(d['contributionCount'] for w in weeks for d in w['contributionDays'])
-   body+=txt(22,65,f'{total:,} contributions',25,fg,700)+txt(578,62,'PUBLIC · LAST 26 WEEKS',13,muted,600,'text-anchor="end"')
-   palette= ['#1b3031','#155445','#16856b','#25b58b','#65e8bb'] if mode=='dark' else ['#e1eee8','#b4e5d1','#73c9a7','#238e71','#086b53']
-   maxcount=max([d['contributionCount'] for w in weeks for d in w['contributionDays']]+[1])
-   for i,w in enumerate(weeks[-27:]):
-    for d in w['contributionDays']:
-     n=d['contributionCount']; level=0 if n==0 else min(4,1+int(3*n/maxcount)); x=23+i*20.5; y=78+d['weekday']*12.5
-     body+=f'<rect x="{x}" y="{y}" width="17" height="10" rx="2" fill="{palette[level]}"><title>{escape(d["date"])}: {n} contributions</title></rect>'
-  save(f'activity-{mode}.svg',svg(600,180,body))
+  body=frame(620,432,card,border)
+  body+=f'<circle cx="30" cy="35" r="10" fill="{accent}" opacity=".13"/><circle cx="30" cy="35" r="5" fill="{accent}"/>'
+  body+=txt(48,41,'CONTRIBUTION ACTIVITY',17,accent,700,'letter-spacing="2.5"')
+  days={ (i,d['weekday']): d for i,w in enumerate(weeks or []) for d in w['contributionDays'] }
+  total=sum(d['contributionCount'] for d in days.values())
+  headline=f'{total:,} contributions' if days else 'Awaiting first sync'
+  body+=txt(24,109,headline,38,fg,700,'style="font-family:Georgia, DejaVu Serif, serif"')
+  body+=txt(25,150,'Public GitHub contributions, refreshed automatically.' if days else 'The profile workflow loads real contributions.',20,muted)
+  palette=['#1e3235','#155445','#16856b','#25b58b','#65e8bb'] if mode=='dark' else ['#e1eee8','#b4e5d1','#73c9a7','#238e71','#086b53']
+  maxcount=max([d['contributionCount'] for d in days.values()]+[1])
+  for i in range(26):
+   for j in range(7):
+    d=days.get((i,j)); n=d['contributionCount'] if d else 0
+    level=0 if n==0 else min(4,1+int(3*n/maxcount))
+    title=f'<title>{escape(d["date"])}: {n} contributions</title>' if d else ''
+    body+=f'<rect x="{24+i*22}" y="{190+j*25}" width="18" height="19" rx="3" fill="{palette[level]}" opacity="{1 if d or not days else .45}">{title}</rect>'
+  body+=txt(24,398,'LAST 26 WEEKS',17,muted,600,'letter-spacing="1"')
+  body+=txt(596,398,'PUBLIC ACTIVITY' if days else 'NOT SYNCED',17,muted,600,'text-anchor="end" letter-spacing="1"')
+  save(f'activity-{mode}.svg',svg(620,432,body))
+def arrow(x,y,color):
+ return f'<path d="M{x-8} {y+8}l16-16m-11 0h11v11" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+def release_markup(items):
+ labels={p[0]:p[1] for p in PROJECTS}
+ lines=['<p>','<img src="assets/v4-feed-head.svg" width="100%" alt="Automated release feed"><br>']
+ for i,(date,slug,tag,url) in enumerate(items,1):
+  name=labels.get(slug,slug); label=f'{name}, {tag}, published {date[:10]}'
+  file=f'v4-feed-row-{i}.svg'
+  bg,fg,muted,edge,accent='#111d23','#eaf7f3','#a0b7b3','#29413e','#68d8ba'
+  display=tag if len(tag)<=19 else tag[:18]+'…'
+  body=f'<path d="M1 0H619V70H1Z" fill="{bg}"/><path d="M1 0V70M619 0V70M24 69H596" fill="none" stroke="{edge}"/>'
+  body+=txt(26,29,name,24,fg,700)+txt(27,54,date[:10],17,muted)
+  body+=txt(558,40,display,20,accent,700,'text-anchor="end"')+arrow(581,34,accent)
+  save(file,svg(620,70,body))
+  lines.append(f'<a href="{escape(url,quote=True)}"><img src="assets/{file}" width="100%" alt="{escape(label,quote=True)}"></a><br>')
+ if not items: lines.append('No stable releases found.<br>')
+ lines.append('<a href="https://github.com/realximanta/realximanta/actions"><img src="assets/v4-feed-tail.svg" width="100%" alt="View workflow"></a>')
+ return '\n'.join(lines+['</p>'])
 def api(url, token, data=None):
  headers={'Accept':'application/vnd.github+json','User-Agent':'ximanta-profile-builder'}
  if token: headers['Authorization']='Bearer '+token
@@ -101,14 +125,15 @@ def update():
    except HTTPError as e:
     if e.code == 404: continue
     raise
+   stable=[]
    for r in releases:
     if not r.get('draft') and not r.get('prerelease') and r.get('published_at') and r['html_url'].lower().startswith(f'https://github.com/{repo}/releases/'.lower()):
-     items.append((r['published_at'],slug,r['tag_name'],r['html_url']))
-  def md(s): return escape(str(s)).replace('\\','\\\\').replace('[','\\[').replace(']','\\]').replace('\n',' ').replace('\r',' ')
-  lines=[f'- **{md(slug)}** · [{md(tag)}](<{url}>) · {date[:10]}' for date,slug,tag,url in sorted(items,reverse=True)[:6]] or ['*No stable releases found for the selected projects.*']
+     stable.append((r['published_at'],slug,r['tag_name'],r['html_url']))
+   if stable: items.append(max(stable))
+  rendered=release_markup(sorted(items,reverse=True)[:6])
   path=ROOT/'README.md'; content=path.read_text(); a='<!-- RELEASES:START -->'; b='<!-- RELEASES:END -->'; before,sep,rest=content.partition(a); _,sep2,after=rest.partition(b)
   if not sep or not sep2: raise ValueError('Missing release markers')
-  path.write_text(before+a+'\n\n'+'\n'.join(lines)+'\n\n'+b+after)
+  path.write_text(before+a+'\n\n'+rendered+'\n\n'+b+after)
  except Exception as e: print('Release sync failed; preserving previous list:',type(e).__name__,file=sys.stderr); failed=True
  return failed
 if __name__=='__main__':

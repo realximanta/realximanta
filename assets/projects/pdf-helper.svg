@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="322" viewBox="0 0 454 322" role="img" aria-labelledby="title"><title id="title">PDF Helper — Offline document toolkit</title>
+
+<rect x="1.5" y="1.5" width="451" height="319" rx="21" fill="#10171c" stroke="#23312e" stroke-width="3"/>
+<g transform="translate(32 35) scale(1.6)" stroke="#f0a58e" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="4"/><path d="M8 9h8m-8 5h5"/></g>
+<g font-family="Georgia,serif">
+<text x="30" y="151" fill="#eff5f4" font-size="40" letter-spacing="2">PDF Helper</text>
+<text x="30" y="218" fill="#8da4a0" font-size="25" letter-spacing="1.8">Offline document toolkit</text>
+<text x="30" y="280" fill="#f0a58e" font-size="24" letter-spacing="1.4">Explore repository ↗</text>
+</g>
+</svg>

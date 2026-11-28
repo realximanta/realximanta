@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="322" viewBox="0 0 454 322" role="img" aria-labelledby="title"><title id="title">daymark — Private digital journal</title>
+
+<rect x="1.5" y="1.5" width="451" height="319" rx="21" fill="#10171c" stroke="#23312e" stroke-width="3"/>
+<g transform="translate(32 35) scale(1.6)" stroke="#b5a7ff" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16m0-16C8 2 5 3 2 3v16c4 0 7 0 10 2 3-2 6-2 10-2V3c-3 0-6-1-10 2Z"/></g>
+<g font-family="Georgia,serif">
+<text x="30" y="151" fill="#eff5f4" font-size="40" letter-spacing="2">daymark</text>
+<text x="30" y="218" fill="#8da4a0" font-size="25" letter-spacing="1.8">Private digital journal</text>
+<text x="30" y="280" fill="#b5a7ff" font-size="24" letter-spacing="1.4">Explore repository ↗</text>
+</g>
+</svg>

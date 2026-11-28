@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="400" viewBox="0 0 940 400" role="img" aria-labelledby="title"><title id="title">XIMANTA — Independent Developer</title>
+
+<defs>
+  <linearGradient id="base" x2="1" y2="1"><stop stop-color="#0b1519"/><stop offset="1" stop-color="#102825"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#008b78" stop-opacity=".34"/><stop offset="1" stop-color="#008b78" stop-opacity="0"/></radialGradient>
+  <clipPath id="frame"><rect width="940" height="400" rx="17"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+<rect width="940" height="400" fill="url(#base)"/>
+<ellipse cx="779" cy="211" rx="334" ry="278" fill="url(#glow)"/>
+<g font-family="monospace" opacity=".54"><text x="617" y="31" fill="#4e9a8f" font-size="17" >01</text><text x="726" y="31" fill="#4e9a8f" font-size="17" >10</text><text x="835" y="31" fill="#4e9a8f" font-size="17" >01</text><text x="944" y="31" fill="#4e9a8f" font-size="17" >10</text><text x="643" y="76" fill="#4e9a8f" font-size="17" >10</text><text x="752" y="76" fill="#4e9a8f" font-size="17" >01</text><text x="861" y="76" fill="#4e9a8f" font-size="17" >10</text><text x="669" y="121" fill="#4e9a8f" font-size="17" >01</text><text x="778" y="121" fill="#4e9a8f" font-size="17" >10</text><text x="887" y="121" fill="#4e9a8f" font-size="17" >01</text><text x="695" y="166" fill="#4e9a8f" font-size="17" >10</text><text x="804" y="166" fill="#4e9a8f" font-size="17" >01</text><text x="913" y="166" fill="#4e9a8f" font-size="17" >10</text></g>
+<path d="M785 343C697 315 655 277 668 229C677 195 710 168 719 130C725 103 723 80 714 57C765 87 809 144 789 202C842 181 876 132 854 78C892 132 910 187 902 235C893 285 839 326 785 343Z" fill="#055e52" fill-opacity=".19" stroke="#00d5b0" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M786 329C745 311 733 286 742 256C750 230 779 199 778 165C777 156 776 151 774 144C800 164 825 205 804 241C827 232 849 214 850 194C874 241 864 282 833 305C817 317 803 324 786 329Z" fill="#00ddb1" fill-opacity=".10" stroke="#79ead6" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="46" y="61" fill="#80b8ae" font-size="22" letter-spacing="4">INDEPENDENT DEVELOPER</text>
+<text x="44" y="177" fill="#eff5f4" font-size="83" font-weight="800" letter-spacing="-2">XIMANTA</text><path d="M413 181h36" stroke="#00ddb1" stroke-width="9"/>
+<text x="46" y="235" fill="#acc2be" font-size="27" >Building software that matters.</text>
+<text x="46" y="348" fill="#28d9ba" font-size="23" >ASSAM, INDIA // OPEN SOURCE</text>
+</g></g>
+</svg>

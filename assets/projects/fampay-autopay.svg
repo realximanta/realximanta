@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="454" height="322" viewBox="0 0 454 322" role="img" aria-labelledby="title"><title id="title">FamPay Autopay — Payment automation</title>
+
+<rect x="1.5" y="1.5" width="451" height="319" rx="21" fill="#10171c" stroke="#23312e" stroke-width="3"/>
+<g transform="translate(32 35) scale(1.6)" stroke="#83b4f5" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6V4H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h16v-5m0-5V7H4a2 2 0 0 1-2-2"/><path d="M17 11h5v5h-5a2.5 2.5 0 0 1 0-5Z"/></g>
+<g font-family="Georgia,serif">
+<text x="30" y="151" fill="#eff5f4" font-size="40" letter-spacing="2">FamPay Autopay</text>
+<text x="30" y="218" fill="#8da4a0" font-size="25" letter-spacing="1.8">Payment automation</text>
+<text x="30" y="280" fill="#83b4f5" font-size="24" letter-spacing="1.4">Explore repository ↗</text>
+</g>
+</svg>

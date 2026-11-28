@@ -29,6 +29,10 @@ def svg(path, w, h, title, body):
 def txt(x, y, size, color, value, more=''):
     return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" {more}>{escape(str(value))}</text>'
 
+def arrow(x, y, size, color):
+    return (f'<path d="M{x} {y+size}l{size} {-size}m{-size} 0h{size}v{size}" '
+            f'fill="none" stroke="{color}" stroke-width="{size/6}" stroke-linecap="round" stroke-linejoin="round"/>')
+
 def static():
     bits = ''.join(txt(x, y, 17, "#4e9a8f", '01' if (i+j)%2==0 else '10')
                    for j,y in enumerate(range(31,181,45))
@@ -55,7 +59,7 @@ def static():
 </g></g>''')
     for name,label,w in [('portfolio','Portfolio',104),('instagram','Instagram',112),('x','X',45),('contact','Contact',93)]:
         svg(f'buttons/{name}.svg',w,32,label,
-            f'<rect width="{w}" height="32" rx="8" fill="#162224"/>'+txt(10,21,14,'#d2e7e3',label+' ↗','font-family="Georgia,serif" letter-spacing=".7"'))
+            f'<rect width="{w}" height="32" rx="8" fill="#162224"/>'+txt(10,21,14,'#d2e7e3',label,'font-family="Georgia,serif" letter-spacing=".7"')+arrow(w-17,12,6,'#d2e7e3'))
     for slug,name,description,accent,icon in PROJECTS:
         svg(f'projects/{slug}.svg',454,322,name+' — '+description,f'''
 <rect x="1.5" y="1.5" width="451" height="319" rx="21" fill="#10171c" stroke="#23312e" stroke-width="3"/>
@@ -63,7 +67,7 @@ def static():
 <g font-family="Georgia,serif">
 {txt(30,151,40,INK,name,'letter-spacing="2"')}
 {txt(30,218,25,MUTED,description,'letter-spacing="1.8"')}
-{txt(30,280,24,accent,'Explore repository ↗','letter-spacing="1.4"')}
+{txt(30,280,24,accent,'Explore repository','letter-spacing="1.4"')}{arrow(280,264,13,accent)}
 </g>''')
 
 class ContributionHTML(HTMLParser):

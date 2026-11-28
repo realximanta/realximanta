@@ -2,7 +2,11 @@
 
 <a href="https://www.ximanta.xyz"><img src="assets/hero.gif" width="100%" alt="XIMANTA — From curiosity to working software. Assam, India. Apps, automation and open source."></a>
 
-[Portfolio ↗](https://www.ximanta.xyz) · [Instagram ↗](https://instagram.com/iximanta) · [X ↗](https://x.com/realximanta) · [Telegram ↗](https://t.me/b4nzw) · [Contact ↗](mailto:realximanta@gmail.com)
+<a href="https://www.ximanta.xyz"><img src="assets/v4-link-portfolio.svg" width="110" height="44" alt="Portfolio"></a>
+<a href="https://instagram.com/iximanta"><img src="assets/v4-link-instagram.svg" width="116" height="44" alt="Instagram"></a>
+<a href="https://x.com/realximanta"><img src="assets/v4-link-x.svg" width="55" height="44" alt="X"></a>
+<a href="https://t.me/b4nzw"><img src="assets/v4-link-telegram.svg" width="113" height="44" alt="Telegram"></a>
+<a href="mailto:realximanta@gmail.com"><img src="assets/v4-link-contact.svg" width="102" height="44" alt="Contact"></a>
 
 **Android apps · APIs · automation · developer tools**
 
@@ -12,17 +16,10 @@
 
 I'm Ximanta, a self-taught developer from Kaziranga, Assam. I turn everyday problems into software: privacy-first Android apps, Telegram bots, web tools and APIs. I learn by building, debugging and experimenting.
 
-```text
-$ whoami
-Independent developer & digital builder
-
-$ cat interests.txt
-Android · AI · APIs · Automation
-Web development · Open source
-
-$ cat approach.txt
-Learn by building. Improve by debugging.
-```
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/v4-terminal-light.svg">
+  <img src="assets/v4-terminal-dark.svg" width="100%" alt="Terminal. $ whoami Independent developer &amp; digital builder $ cat interests.txt Android · AI · APIs · Automation Web development · Open source $ cat approach.txt Learn by building. Improve by debugging.">
+</picture>
 
 **অসমীয়া · Hindi · English** · Independent builder · Open-source enthusiast
 

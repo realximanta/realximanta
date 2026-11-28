@@ -80,12 +80,12 @@ Development activity, updated automatically.
 
 <p>
 <img src="assets/v4-feed-head.svg" width="100%" alt="Automated release feed"><br>
-<a href="https://github.com/realximanta/daymark/releases/tag/v4.2.0"><img src="assets/v4-feed-row-1.svg" width="100%" alt="daymark, v4.2.0, published 2026-11-26"></a><br>
-<a href="https://github.com/realximanta/jdsg-college/releases/tag/v2.0.3"><img src="assets/v4-feed-row-2.svg" width="100%" alt="jdsg-college, v2.0.3, published 2026-11-11"></a><br>
-<a href="https://github.com/realximanta/fampay-autopay/releases/tag/v1.0.3"><img src="assets/v4-feed-row-3.svg" width="100%" alt="FamPay Autopay, v1.0.3, published 2026-11-03"></a><br>
-<a href="https://github.com/realximanta/Pluck/releases/tag/v3.0.2"><img src="assets/v4-feed-row-4.svg" width="100%" alt="Pluck, v3.0.2, published 2026-10-29"></a><br>
-<a href="https://github.com/realximanta/PDF-helper/releases/tag/v1.1.1"><img src="assets/v4-feed-row-5.svg" width="100%" alt="PDF Helper, v1.1.1, published 2026-10-24"></a><br>
-<a href="https://github.com/realximanta/daybell/releases/tag/v2.0.0"><img src="assets/v4-feed-row-6.svg" width="100%" alt="daybell, v2.0.0, published 2026-10-21"></a><br>
+<a href="https://github.com/realximanta/daymark/releases/tag/v4.2.0"><img src="assets/v4-release-062c9d4bdcc659fe.svg" width="100%" alt="daymark, v4.2.0, published 2026-11-26"></a><br>
+<a href="https://github.com/realximanta/jdsg-college/releases/tag/v2.0.3"><img src="assets/v4-release-5f32aa875bd3aa20.svg" width="100%" alt="jdsg-college, v2.0.3, published 2026-11-11"></a><br>
+<a href="https://github.com/realximanta/fampay-autopay/releases/tag/v1.0.3"><img src="assets/v4-release-aeeec8d0265abf60.svg" width="100%" alt="FamPay Autopay, v1.0.3, published 2026-11-03"></a><br>
+<a href="https://github.com/realximanta/Pluck/releases/tag/v3.0.2"><img src="assets/v4-release-3fc5828345b948a8.svg" width="100%" alt="Pluck, v3.0.2, published 2026-10-29"></a><br>
+<a href="https://github.com/realximanta/PDF-helper/releases/tag/v1.1.1"><img src="assets/v4-release-caccfc761f338576.svg" width="100%" alt="PDF Helper, v1.1.1, published 2026-10-24"></a><br>
+<a href="https://github.com/realximanta/daybell/releases/tag/v2.0.0"><img src="assets/v4-release-73d6a84511b0310e.svg" width="100%" alt="daybell, v2.0.0, published 2026-10-21"></a><br>
 <a href="https://github.com/realximanta/realximanta/actions"><img src="assets/v4-feed-tail.svg" width="100%" alt="View workflow"></a>
 </p>
 

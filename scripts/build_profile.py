@@ -16,6 +16,54 @@ def svg(w,h,body): return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 def txt(x,y,s,size,fill,weight=400,extra=''): return f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" {extra}>{escape(str(s))}</text>'
 def save(name,content): (ASSETS/name).write_text(content,encoding='utf-8')
 def frame(w,h,bg,border): return f'<rect x="0.75" y="0.75" width="{w-1.5}" height="{h-1.5}" rx="14" fill="{bg}" stroke="{border}" stroke-width="1.5"/>'
+def render_daily_hero(day):
+ label=day.strftime('%d %b %Y').upper()
+ body=f'''<title>XIMANTA | Independent builder</title>
+ <desc>Emerald flame banner. Updated daily by GitHub Actions on {label} UTC.</desc>
+ <defs>
+  <linearGradient id="base" x1="0%" y1="0%" x2="100%" y2="90%"><stop stop-color="#0a1118"/><stop offset="1" stop-color="#113b31"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#39e6b3" stop-opacity=".28"/><stop offset="1" stop-color="#39e6b3" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#6affe0" stroke-opacity=".07"/></pattern>
+  <clipPath id="panel"><rect width="720" height="260" rx="12"/></clipPath>
+ </defs>
+ <style>
+  @keyframes orbit {{ to {{ transform: rotate(1turn); }} }}
+  @keyframes breathe {{ 0%,100% {{ opacity: .65; }} 50% {{ opacity: 1; }} }}
+  @media (prefers-reduced-motion: no-preference) {{
+   .orbit {{ transform-origin: 586px 129px; animation: orbit 36s linear infinite; }}
+   .glow {{ animation: breathe 5.2s ease-in-out infinite; }}
+  }}
+ </style>
+ <g clip-path="url(#panel)">
+  <rect width="720" height="260" fill="url(#base)"/>
+  <rect width="720" height="260" fill="url(#grid)"/>
+  <circle class="glow" cx="586" cy="129" r="123" fill="url(#halo)"/>
+  <circle cx="586" cy="129" r="83" fill="none" stroke="#63d8b3" stroke-opacity=".22"/>
+  <circle class="orbit" cx="586" cy="129" r="94" fill="none" stroke="#6ff3c6" stroke-width="1.5" stroke-dasharray="7 16 2 22" stroke-opacity=".5"/>
+  <g fill="#76efd0">
+   <circle class="glow" cx="507" cy="186" r="2" opacity=".55"/>
+   <circle cx="539" cy="54" r="1.6" opacity=".45"/>
+   <circle cx="653" cy="174" r="2" opacity=".68"/>
+   <circle cx="652" cy="72" r="1" opacity=".55"/>
+  </g>
+  <g transform="translate(530 63)" stroke-linejoin="round">
+   <path d="M55 132C4 112 5 79 29 53 44 35 46 20 40 3 69 19 76 42 68 65 88 55 96 36 94 20 129 59 132 107 55 132Z" fill="#2b9c7b" fill-opacity=".23" stroke="#5cf0c2" stroke-width="2.8"/>
+   <path d="M56 123C30 111 33 90 49 76 59 65 62 54 59 45 81 67 74 82 70 88 88 82 94 71 95 65 110 91 93 113 56 123Z" fill="#5cf0c2" fill-opacity=".33" stroke="#8affd4" stroke-width="1.1"/>
+  </g>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+   <text x="32" y="36" fill="#6de8c2" font-size="13" font-weight="700" letter-spacing="2">X / INDEPENDENT BUILDER</text>
+   <text x="29" y="110" fill="#eaf7f3" font-size="65" font-weight="700" letter-spacing="-3">XIMANTA</text>
+   <rect class="glow" x="376" y="101" width="27" height="8" rx="1" fill="#55e2bb"/>
+   <text x="32" y="146" fill="#c8dad5" font-size="21">From curiosity to working software.</text>
+   <text x="32" y="187" fill="#9bd5c7" font-size="13">ANDROID / AUTOMATION / OPEN SOURCE</text>
+   <path d="M32 207H440" stroke="#31554d"/>
+   <text x="32" y="234" fill="#6ee5bf" font-size="13" letter-spacing="1">ASSAM, INDIA   •   XIMANTA.XYZ</text>
+  </g>
+  <text x="586" y="240" fill="#a0c2b6" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="middle" letter-spacing=".75">UPDATED {label} UTC</text>
+ </g>
+ <rect x=".75" y=".75" width="718.5" height="258.5" rx="12" fill="none" stroke="#2c5148" stroke-width="1.5"/>'''
+ return svg(720,260,body)
+
 def brand():
  for mode,(bg,card,fg,muted,border,accent) in THEMES.items():
   hero=f'<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="{bg}"/><stop offset="1" stop-color="{("#153c35" if mode=="dark" else "#d5f3e9")}"/></linearGradient><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="{accent}" opacity=".08"/></pattern></defs>'
@@ -141,5 +189,6 @@ def update():
  return failed
 if __name__=='__main__':
  ASSETS.mkdir(exist_ok=True); brand()
+ save('v4-hero.svg',render_daily_hero(datetime.now(timezone.utc).date()))
  if not (ASSETS/'activity-dark.svg').exists() or not (ASSETS/'activity-light.svg').exists(): activity()
  if '--sync' in sys.argv: sys.exit(1 if update() else 0)

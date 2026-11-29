@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://www.ximanta.xyz"><img src="assets/hero.gif" width="100%" alt="XIMANTA — From curiosity to working software. Assam, India. Apps, automation and open source."></a>
+<a href="https://www.ximanta.xyz"><img src="assets/v4-hero.svg" width="100%" alt="XIMANTA — From curiosity to working software. Assam, India. Apps, automation and open source."></a>
 
 <a href="https://www.ximanta.xyz"><img src="assets/v4-link-portfolio.svg" width="110" height="44" alt="Portfolio"></a>
 <a href="https://instagram.com/iximanta"><img src="assets/v4-link-instagram.svg" width="116" height="44" alt="Instagram"></a>

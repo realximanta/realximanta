@@ -6,7 +6,7 @@
 4. Go to Settings → Actions → General and allow workflow write permissions if required. The workflow explicitly requests `contents: write`; organization or branch protection rules can still prevent pushes.
 5. Open Actions → Refresh profile → Run workflow. Review logs and the resulting README. It runs daily afterward.
 
-The hero GIF is committed and does not need a workflow, is 64 frames at 80 ms/frame (1200 × 434, 256 colors), and loops continuously. The animation is intentionally subtle. To regenerate offline, install Pillow and CairoSVG (`pip install pillow cairosvg`; Cairo may require system libraries) and run `python scripts/make_hero.py`. The normal sync uses Python's standard library only.
+The vector hero banner (`assets/v4-hero.svg`) is generated daily by Refresh profile, stamps the current UTC date, and uses a subtle animation only when reduced motion is not requested. Run `python3 scripts/build_profile.py` to regenerate the graphics locally. The normal sync uses Python’s standard library only.
 
 The workflow reads the public GitHub calendar (no personal access token required) and updates the 26-week contribution graph and up to six latest stable releases from the existing release watchlist (including projects not featured in Selected work). Public REST calls are unauthenticated (subject to GitHub's rate limits); failures preserve the previous data and report a failed run. A repo returning 404 is skipped. The contribution graph is not fabricated while sync is pending.
 

@@ -12,6 +12,14 @@
 
 </div>
 
+<p align="center"><code>$ start-here</code></p>
+
+<p align="center">
+  <a href="https://github.com/realximanta/daymark/releases/latest"><img src="assets/v4-start-android.svg" width="150" height="44" alt="Try an Android app"></a>
+  <a href="https://github.com/realximanta/fampay-autopay/tree/main/backend"><img src="assets/v4-start-backend.svg" width="150" height="44" alt="Explore a backend"></a>
+  <a href="https://www.ximanta.xyz"><img src="assets/v4-start-portfolio.svg" width="150" height="44" alt="Browse everything"></a>
+</p>
+
 ## `01` / **Behind the builds**
 
 I'm **Ximanta**, a self-taught developer from Kaziranga, Assam. I turn everyday problems into *software*: privacy-first **Android** apps, **Telegram** bots, web tools and **APIs**. I learn by building, debugging and experimenting.

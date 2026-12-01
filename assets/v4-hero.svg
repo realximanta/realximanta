@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260"><title>XIMANTA | Independent builder</title>
- <desc>Emerald flame banner. Updated daily by GitHub Actions on 30 NOV 2026 UTC.</desc>
+ <desc>Emerald flame banner. Updated daily by GitHub Actions on 01 DEC 2026 UTC.</desc>
  <defs>
   <linearGradient id="base" x1="0%" y1="0%" x2="100%" y2="90%"><stop stop-color="#0a1118"/><stop offset="1" stop-color="#113b31"/></linearGradient>
   <radialGradient id="halo"><stop stop-color="#39e6b3" stop-opacity=".28"/><stop offset="1" stop-color="#39e6b3" stop-opacity="0"/></radialGradient>
@@ -39,6 +39,6 @@
    <path d="M32 207H440" stroke="#31554d"/>
    <text x="32" y="234" fill="#6ee5bf" font-size="13" letter-spacing="1">ASSAM, INDIA   •   XIMANTA.XYZ</text>
   </g>
-  <text x="586" y="240" fill="#a0c2b6" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="middle" letter-spacing=".75">UPDATED 30 NOV 2026 UTC</text>
+  <text x="586" y="240" fill="#a0c2b6" font-family="DejaVu Sans Mono, monospace" font-size="10" text-anchor="middle" letter-spacing=".75">UPDATED 01 DEC 2026 UTC</text>
  </g>
  <rect x=".75" y=".75" width="718.5" height="258.5" rx="12" fill="none" stroke="#2c5148" stroke-width="1.5"/></svg>

@@ -17,19 +17,18 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check profile generator syntax
+        run: python3 -m py_compile scripts/build_profile.py
       - name: Generate profile assets and sync public data
-        id: sync
-        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/build_profile.py --sync
       - name: Commit successful updates
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md assets/
+          git add README.md data/ledger.json assets/cover-dark.svg assets/cover-light.svg assets/ledger-dark.svg assets/ledger-light.svg
           if ! git diff --cached --quiet; then
             git commit -m 'chore: refresh profile data'
             git push
           fi
-      - name: Report partial sync failure
-        if: steps.sync.outcome == 'failure'
-        run: exit 1

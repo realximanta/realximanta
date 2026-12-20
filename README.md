@@ -101,12 +101,12 @@ Counted across my non-fork public repositories. *Android apps* means repositorie
 
 <!-- SHIPPED:START -->
 
+- **[ghatline · v1.0.0](https://github.com/realximanta/ghatline/releases/tag/v1.0.0)** <sub>20 Dec 2026</sub>
 - **[xppstore · v1.0.0](https://github.com/realximanta/xppstore/releases/tag/v1.0.0)** <sub>12 Dec 2026</sub>
 - **[reelvault · v1.2.0](https://github.com/realximanta/reelvault/releases/tag/v1.2.0)** <sub>12 Dec 2026</sub>
 - **[xurify · v1.0.1](https://github.com/realximanta/xurify/releases/tag/v1.0.1)** <sub>11 Dec 2026</sub>
 - **[origin-guard · v1.0.0](https://github.com/realximanta/origin-guard/releases/tag/v1.0.0)** <sub>8 Dec 2026</sub>
 - **[daymark · v4.2.0](https://github.com/realximanta/daymark/releases/tag/v4.2.0)** <sub>26 Nov 2026</sub>
-- **[jdsg-college · v2.0.3](https://github.com/realximanta/jdsg-college/releases/tag/v2.0.3)** <sub>11 Nov 2026</sub>
 
 <!-- SHIPPED:END -->
 

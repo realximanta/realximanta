@@ -1,11 +1,11 @@
 {
   "repos": 36,
   "android": 13,
-  "shipping": 16,
-  "stable": 93,
+  "shipping": 17,
+  "stable": 94,
   "prereleases": 3,
-  "releases": 96,
+  "releases": 97,
   "loc": 69261,
   "loc_repos": 32,
-  "date": "19 DEC 2026"
+  "date": "20 DEC 2026"
 }

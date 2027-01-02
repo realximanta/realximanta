@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Himanta Bhuyan — README</title>
+
+  <link rel="stylesheet" media="(prefers-color-scheme: light)"
+        href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.min.css">
+  <link rel="stylesheet" media="(prefers-color-scheme: dark)"
+        href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-dark.min.css">
+
+  <style>
+    :root { color-scheme: light dark; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #1f2328;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0d1117; color: #e6edf3; }
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .markdown-body { min-height: 60vh; }
+    .bar {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      opacity: .75;
+    }
+    .bar a { color: inherit; text-decoration: none; }
+    .bar a:hover { text-decoration: underline; }
+    .error {
+      padding: 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      .error { border-color: #30363d; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bar">
+    <a href="https://github.com/realximanta/realximanta">↗ realximanta/realximanta</a>
+    <span>Rendered from README.md</span>
+  </div>
+
+  <div class="wrap">
+    <article id="content" class="markdown-body">Loading…</article>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    (function () {
+      const OWNER = 'realximanta';
+      const REPO  = 'realximanta';
+      const BRANCH = 'main';
+      const FILES = ['README.md', 'readme.md', 'Readme.md'];
+
+      const el = document.getElementById('content');
+
+      const rawUrl = (name) =>
+        `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${name}`;
+
+      async function tryFetch(url) {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+        return r.text();
+      }
+
+      async function loadMarkdown() {
+        // 1) try local files first (fast, cached)
+        for (const f of FILES) {
+          try {
+            return await tryFetch(f + '?t=' + Date.now());
+          } catch (_) { /* keep trying */ }
+        }
+        // 2) fall back to raw.githubusercontent.com
+        for (const f of FILES) {
+          try {
+            return await tryFetch(rawUrl(f) + '?t=' + Date.now());
+          } catch (_) { /* keep trying */ }
+        }
+        throw new Error('README.md not found');
+      }
+
+      function render(md) {
+        marked.setOptions({ gfm: true, breaks: false, headerIds: true, mangle: false });
+
+        const html = marked.parse(md);
+        el.innerHTML = html;
+
+        // open external links in a new tab
+        el.querySelectorAll('a[href]').forEach((a) => {
+          const href = a.getAttribute('href');
+          if (/^https?:\/\//i.test(href)) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        // make sure every image has a max width (safety net)
+        el.querySelectorAll('img').forEach((img) => {
+          img.style.maxWidth = '100%';
+          img.style.height = 'auto';
+        });
+      }
+
+      loadMarkdown()
+        .then(render)
+        .catch((err) => {
+          el.innerHTML =
+            '<div class="error">' +
+            '<strong>Could not load README.md</strong><br>' +
+            'The markdown file may be missing or renamed.<br>' +
+            '<a href="https://github.com/' + OWNER + '/' + REPO + '">' +
+            'View the repository directly on GitHub →</a>' +
+            '</div>';
+          console.error(err);
+        });
+    })();
+  </script>
+
+</body>
+</html>

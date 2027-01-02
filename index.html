@@ -1,138 +1,247 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Himanta Bhuyan — README</title>
+  <title>Himanta Bhuyan · realximanta</title>
+  <meta name="description" content="Himanta Bhuyan (realximanta) — self-taught developer from Kaziranga, Assam. Projects, README, and portfolio.">
 
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind Play CDN v3 (dark mode follows system) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: { extend: { fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      } } }
+    };
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- GitHub Markdown CSS (auto light/dark) -->
   <link rel="stylesheet" media="(prefers-color-scheme: light)"
         href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.min.css">
   <link rel="stylesheet" media="(prefers-color-scheme: dark)"
         href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-dark.min.css">
 
   <style>
-    :root { color-scheme: light dark; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   Helvetica, Arial, sans-serif;
-      background: #ffffff;
-      color: #1f2328;
+    html { -webkit-text-size-adjust: 100%; }
+
+    /* Tame github-markdown-css inside our layout */
+    .markdown-body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      background: transparent !important;
+      color: inherit;
     }
-    @media (prefers-color-scheme: dark) {
-      body { background: #0d1117; color: #e6edf3; }
+    .markdown-body img { max-width: 100%; height: auto; }
+    .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+      font-family: 'Inter', system-ui, sans-serif;
+      border-bottom: none;
+      padding-bottom: 0;
     }
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
+    .markdown-body pre, .markdown-body code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
     }
-    .markdown-body { min-height: 60vh; }
-    .bar {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 20px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      opacity: .75;
+    .markdown-body pre { border-radius: 8px; }
+
+    /* Loading skeleton */
+    .skeleton {
+      height: 18px; border-radius: 6px; margin: 12px 0;
+      background: linear-gradient(90deg,
+        rgba(148,163,184,.15) 25%,
+        rgba(148,163,184,.30) 37%,
+        rgba(148,163,184,.15) 63%);
+      background-size: 400% 100%;
+      animation: shimmer 1.4s ease infinite;
     }
-    .bar a { color: inherit; text-decoration: none; }
-    .bar a:hover { text-decoration: underline; }
-    .error {
-      padding: 16px;
-      border: 1px solid #d0d7de;
-      border-radius: 8px;
-      font-size: 14px;
-    }
-    @media (prefers-color-scheme: dark) {
-      .error { border-color: #30363d; }
-    }
+    @keyframes shimmer { 0%{background-position:100% 50%} 100%{background-position:0 50%} }
   </style>
 </head>
-<body>
 
-  <div class="bar">
-    <a href="https://github.com/realximanta/realximanta">↗ realximanta/realximanta</a>
-    <span>Rendered from README.md</span>
-  </div>
+<body class="min-h-screen bg-white text-slate-900 dark:bg-[#0d1117] dark:text-slate-100">
 
-  <div class="wrap">
-    <article id="content" class="markdown-body">Loading…</article>
-  </div>
+  <!-- Nav -->
+  <header class="sticky top-0 z-40 backdrop-blur bg-white/80 dark:bg-[#0d1117]/80 border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-4xl mx-auto flex items-center justify-between px-4 sm:px-6 h-14">
+      <a href="/" class="flex items-center gap-2 font-semibold">
+        <i class="fa-solid fa-code-branch text-indigo-500"></i>
+        <span>realximanta</span>
+      </a>
+      <ul class="flex items-center gap-4 text-sm">
+        <li>
+          <a class="hover:text-indigo-500 transition" href="https://github.com/realximanta" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i> <span class="hidden sm:inline">GitHub</span>
+          </a>
+        </li>
+        <li>
+          <a class="hover:text-indigo-500 transition" href="https://ximanta.xyz" target="_blank" rel="noopener">
+            <i class="fa-solid fa-globe"></i> <span class="hidden sm:inline">Portfolio</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
 
+  <!-- Hero -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-6 animate__animated animate__fadeInDown">
+    <p class="text-xs uppercase tracking-widest text-indigo-500 dark:text-indigo-400 font-semibold mb-2">
+      Self-taught developer
+    </p>
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">Himanta Bhuyan</h1>
+    <p class="text-slate-600 dark:text-slate-400 max-w-2xl">
+      From Kaziranga, Assam · student at JDSG College · building apps, CLIs, and small tools.
+      This page renders
+      <code class="font-mono text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">README.md</code>
+      from
+      <a class="underline decoration-indigo-500/60 hover:decoration-indigo-500"
+         href="https://github.com/realximanta/realximanta" target="_blank" rel="noopener">realximanta/realximanta</a>.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a href="https://github.com/realximanta" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-sm font-medium hover:opacity-90 transition">
+        <i class="fa-brands fa-github"></i> View GitHub
+      </a>
+      <a href="#readme"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <i class="fa-solid fa-arrow-down"></i> Jump to README
+      </a>
+    </div>
+  </section>
+
+  <!-- README -->
+  <main id="readme" class="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
+    <article id="content"
+             class="markdown-body rounded-xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 bg-white dark:bg-[#0d1117]">
+      <!-- Skeleton injected by JS -->
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 text-xs text-slate-500 dark:text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>© <span id="year"></span> Himanta Bhuyan · rendered from README.md</span>
+      <span class="flex items-center gap-4">
+        <a class="hover:text-indigo-500 transition"
+           href="https://github.com/realximanta/realximanta" target="_blank" rel="noopener">
+          <i class="fa-brands fa-github"></i> Source
+        </a>
+        <a class="hover:text-indigo-500 transition" href="mailto:realximanta@gmail.com">
+          <i class="fa-solid fa-envelope"></i> Email
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Markdown parser -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     (function () {
       const OWNER = 'realximanta';
       const REPO  = 'realximanta';
       const BRANCH = 'main';
       const FILES = ['README.md', 'readme.md', 'Readme.md'];
 
-      const el = document.getElementById('content');
+      const content = document.getElementById('content');
 
-      const rawUrl = (name) =>
-        `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${name}`;
+      // Skeleton while loading
+      content.innerHTML = `
+        <div class="skeleton" style="width:60%"></div>
+        <div class="skeleton" style="width:95%"></div>
+        <div class="skeleton" style="width:88%"></div>
+        <div class="skeleton" style="width:92%"></div>
+        <div class="skeleton" style="width:70%"></div>
+      `;
+
+      const bust = () => '?t=' + Date.now();
 
       async function tryFetch(url) {
         const r = await fetch(url, { cache: 'no-store' });
-        if (!r.ok) throw new Error(r.status + ' ' + r.statusText);
+        if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
         return r.text();
       }
 
       async function loadMarkdown() {
-        // 1) try local files first (fast, cached)
+        // 1) local file (served by GitHub Pages from repo root)
         for (const f of FILES) {
-          try {
-            return await tryFetch(f + '?t=' + Date.now());
-          } catch (_) { /* keep trying */ }
+          try { return await tryFetch(f + bust()); } catch (_) {}
         }
-        // 2) fall back to raw.githubusercontent.com
+        // 2) raw.githubusercontent.com fallback
         for (const f of FILES) {
           try {
-            return await tryFetch(rawUrl(f) + '?t=' + Date.now());
-          } catch (_) { /* keep trying */ }
+            return await tryFetch(
+              `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${f}${bust()}`
+            );
+          } catch (_) {}
         }
         throw new Error('README.md not found');
       }
 
-      function render(md) {
-        marked.setOptions({ gfm: true, breaks: false, headerIds: true, mangle: false });
+      function renderMarkdown(md) {
+        marked.setOptions({
+          gfm: true,
+          breaks: false,
+          mangle: false,
+          headerIds: true,
+        });
 
-        const html = marked.parse(md);
-        el.innerHTML = html;
+        content.innerHTML = marked.parse(md);
 
-        // open external links in a new tab
-        el.querySelectorAll('a[href]').forEach((a) => {
-          const href = a.getAttribute('href');
+        // external links → new tab
+        content.querySelectorAll('a[href]').forEach((a) => {
+          const href = a.getAttribute('href') || '';
           if (/^https?:\/\//i.test(href)) {
             a.setAttribute('target', '_blank');
             a.setAttribute('rel', 'noopener noreferrer');
           }
         });
 
-        // make sure every image has a max width (safety net)
-        el.querySelectorAll('img').forEach((img) => {
+        // oversized images safety net
+        content.querySelectorAll('img').forEach((img) => {
           img.style.maxWidth = '100%';
           img.style.height = 'auto';
         });
       }
 
       loadMarkdown()
-        .then(render)
+        .then((md) => {
+          renderMarkdown(md);
+          content.classList.add('animate__animated', 'animate__fadeIn');
+        })
         .catch((err) => {
-          el.innerHTML =
-            '<div class="error">' +
-            '<strong>Could not load README.md</strong><br>' +
-            'The markdown file may be missing or renamed.<br>' +
-            '<a href="https://github.com/' + OWNER + '/' + REPO + '">' +
-            'View the repository directly on GitHub →</a>' +
-            '</div>';
           console.error(err);
+          content.innerHTML = `
+            <div class="text-sm">
+              <p class="font-semibold mb-2">
+                <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+                Could not load README.md
+              </p>
+              <p class="text-slate-600 dark:text-slate-400 mb-3">
+                The file may be missing, renamed, or blocked by the network.
+              </p>
+              <a class="underline" href="https://github.com/${OWNER}/${REPO}"
+                 target="_blank" rel="noopener">
+                View the repository directly on GitHub →
+              </a>
+            </div>
+          `;
         });
     })();
   </script>
-
 </body>
 </html>

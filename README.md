@@ -13,7 +13,7 @@
   <a href="mailto:realximanta@gmail.com">Email</a>
 </p>
 
-I'm **Ximanta Bhuyan**, a self-taught developer and student from **Kaziranga, Assam**. I started learning on a smartphone in 2021. I build Android apps, Go backends, Python bots and tools that make everyday tasks a little easier.
+I'm **Himanta Bhuyan**, a self-taught developer and student from **Kaziranga, Assam**. I started learning on a smartphone in 2021. I build Android apps, Go backends, Python bots and tools that make everyday tasks a little easier.
 
 Almost everything starts with someone nearby. My brother asked for a music player. My college had a timetable problem. I wanted a journal that treated my days as mine. I try to build the whole thing, publish it when it is ready, and open the source in case you have the same problem.
 
